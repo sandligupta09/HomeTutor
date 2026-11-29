@@ -1,0 +1,2 @@
+import SiteNav from "@/components/SiteNav"; import LoginForm from "@/components/forms/LoginForm";
+export default function Page(){return <><SiteNav/><main className="section container" style={{maxWidth:520}}><h1>Admin Login</h1><p className="muted">Sign in to manage enquiries and tutor registrations.</p><LoginForm/></main></>}

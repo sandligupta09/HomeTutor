@@ -1,0 +1,3 @@
+import SiteNav from "@/components/SiteNav"; import TutorForm from "@/components/forms/TutorForm";
+export const metadata={title:"Register as a Home Tutor in Ghaziabad"};
+export default function Page(){return <><SiteNav/><main className="section container"><div className="section-head"><span className="eyebrow">Tutor registration</span><h1>Join our tutor network</h1><p className="muted">Tell us about your teaching background and preferred locations.</p></div><TutorForm/></main></>}

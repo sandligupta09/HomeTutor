@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function SiteNav(){return <header className="container nav"><Link className="logo" href="/">Home<span>Tutor.</span></Link><nav className="navlinks"><Link href="/">Home</Link><Link href="/about">About Us</Link><Link href="/tutors">Find Tutors</Link><Link href="/#subjects">Subjects</Link><Link href="/areas/raj-nagar-extension">Areas We Serve</Link><Link href="/become-a-tutor">Become a Tutor</Link><Link href="/contact">Contact</Link></nav><Link className="btn btn-primary" href="/find-a-tutor">Find a Tutor</Link></header>}

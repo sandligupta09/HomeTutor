@@ -1,0 +1,3 @@
+import SiteNav from "@/components/SiteNav"; import EnquiryForm from "@/components/forms/EnquiryForm";
+export const metadata={title:"Find a Home Tutor in Ghaziabad",description:"Submit your tuition requirements to find a home tutor in Ghaziabad."};
+export default function Page(){return <><SiteNav/><main className="section container"><div className="section-head"><span className="eyebrow">Parent enquiry</span><h1>Find the right tutor</h1><p className="muted">Share your requirements. Fields marked * are required.</p></div><EnquiryForm/></main></>}

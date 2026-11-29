@@ -1,0 +1,3 @@
+import {PrismaClient} from "@prisma/client"; import bcrypt from "bcryptjs"; const prisma=new PrismaClient();
+async function main(){const email=process.env.ADMIN_EMAIL||"admin@example.com";const password=process.env.ADMIN_PASSWORD;if(!password)throw new Error("Set ADMIN_PASSWORD before seeding.");await prisma.admin.upsert({where:{email},update:{passwordHash:await bcrypt.hash(password,12)},create:{email,passwordHash:await bcrypt.hash(password,12)}});console.log(`Admin ready: ${email}`)}
+main().finally(()=>prisma.$disconnect());
