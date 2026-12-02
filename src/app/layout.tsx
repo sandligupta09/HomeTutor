@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Find experienced home tutors in Ghaziabad, Raj Nagar Extension and Indirapuram. Submit your tuition requirement and get matched with a suitable tutor.",
   verification: {
-    google: "dldfdRBvwt9Kdf0E9EBUtEzIeyuXCq0k9NXwTjUG2BE",
+    google: "YzVEEXgojxbOhFNHHDqM9wG0mGkZEtojYqYkppfGtuk",
   },
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
