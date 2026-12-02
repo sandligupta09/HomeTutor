@@ -1,48 +1,69 @@
-generator client { provider = "prisma-client-js" }
-datasource db { provider = "postgresql" url = env("DATABASE_URL") }
 
-enum EnquiryStatus { NEW CONTACTED TUTOR_ASSIGNED COMPLETED CANCELLED }
-enum TeachingMode { HOME ONLINE BOTH }
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  TUTOR_ASSIGNED
+  COMPLETED
+  CANCELLED
+}
+
+enum TeachingMode {
+  HOME
+  ONLINE
+  BOTH
+}
+
 model Enquiry {
-  id String @id @default(cuid())
-  enquiryCode String @unique
-  parentName String
-  mobile String
-  whatsapp String
-  studentName String
-  studentClass String
-  board String
-  subjects String[]
-  daysPerWeek Int
-  teachingMode TeachingMode
-  location String
-  preferredTutor String
+  id              String        @id @default(cuid())
+  enquiryCode     String        @unique
+  parentName      String
+  mobile          String
+  whatsapp        String
+  studentName     String
+  studentClass    String
+  board           String
+  subjects        String[]
+  daysPerWeek     Int
+  teachingMode    TeachingMode
+  location        String
+  preferredTutor  String
   preferredTiming String
-  monthlyBudget String
-  requirements String?
-  status EnquiryStatus @default(NEW)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  monthlyBudget   String
+  requirements    String?
+  status          EnquiryStatus @default(NEW)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 }
+
 model Tutor {
-  id String @id @default(cuid())
-  fullName String
-  phone String
-  email String?
-  qualification String
-  experience String
-  subjects String[]
-  classes String[]
-  locations String[]
+  id             String       @id @default(cuid())
+  fullName       String
+  phone          String
+  email          String?
+  qualification  String
+  experience     String
+  subjects       String[]
+  classes        String[]
+  locations      String[]
   expectedSalary String?
-  teachingMode TeachingMode
-  gender String
-  introduction String
-  createdAt DateTime @default(now())
+  teachingMode   TeachingMode
+  gender         String
+  introduction   String
+  createdAt      DateTime     @default(now())
 }
+
 model Admin {
-  id String @id @default(cuid())
-  email String @unique
+  id           String   @id @default(cuid())
+  email        String   @unique
   passwordHash String
-  createdAt DateTime @default(now())
+  createdAt    DateTime @default(now())
 }
